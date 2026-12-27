@@ -1,9 +1,12 @@
-import { Metadata } from "next";
 import NotFoundComponent from "./components/shared/NotFound";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Error 404",
-};
+export const metadata = buildMetadata({
+  title: "Page Not Found | Sumeet Vishwakarma",
+  description: "The requested page could not be found on legendsumeet.in.",
+  path: "/404",
+  noindex: true,
+});
 
 export default function NotFound() {
   return (

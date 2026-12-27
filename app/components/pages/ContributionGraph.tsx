@@ -1,34 +1,45 @@
 "use client";
+
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { GitHubCalendar } from "react-github-calendar";
+import { IoIosAnalytics } from "react-icons/io";
 import { github } from "@/app/data/contribution-graph-theme";
-import { useState, useEffect } from "react";
-import YearButton from "../shared/YearButton";
 import { getGitHubYears } from "@/app/utils/calculate-years";
 import EmptyState from "../shared/EmptyState";
-import { IoIosAnalytics } from "react-icons/io";
+import YearButton from "../shared/YearButton";
+
+function ContributionGraphSkeleton() {
+  return (
+    <div className="flex xl:flex-row flex-col gap-4">
+      <div className="dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 p-8 rounded-lg max-w-fit max-h-fit">
+        <div className="h-[164px] w-[897px] max-w-[75vw] animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800" />
+      </div>
+      <div className="flex justify-start xl:flex-col flex-row flex-wrap gap-2">
+        {Array.from({ length: 5 }, (_, index) => (
+          <div
+            key={index}
+            className="h-9 w-16 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function ContributionGraph() {
   const [calendarYear, setCalendarYear] = useState<number | undefined>(
     undefined,
   );
-  const { theme, systemTheme } = useTheme();
-  const [serverTheme, setServerTheme] = useState<"light" | "dark" | undefined>(
-    undefined,
-  );
-  const scheme =
-    theme === "light" ? "light" : theme === "dark" ? "dark" : systemTheme;
+  const [isMounted, setIsMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
 
-  // Set theme only after rendering to avoid mismatch between client and server
-  // https://github.com/vercel/next.js/issues/10608#issuecomment-589073831
   useEffect(() => {
-    setServerTheme(scheme);
-  }, [scheme]);
+    setIsMounted(true);
+  }, []);
 
-  const today = new Date().getFullYear();
   const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME;
   const joinYear = Number(process.env.NEXT_PUBLIC_GITHUB_JOIN_YEAR);
-  const years = getGitHubYears(joinYear);
 
   if (!username || !joinYear)
     return (
@@ -39,13 +50,20 @@ export default function ContributionGraph() {
       />
     );
 
+  // react-activity-calendar uses browser media queries while rendering its
+  // loading state, so render it only after hydration to keep the HTML stable.
+  if (!isMounted) return <ContributionGraphSkeleton />;
+
+  const today = new Date().getFullYear();
+  const years = getGitHubYears(joinYear);
+
   return (
     <div className="flex xl:flex-row flex-col gap-4">
       <div className="dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 p-8 rounded-lg max-w-fit max-h-fit">
         <GitHubCalendar
           username={username}
           theme={github}
-          colorScheme={serverTheme}
+          colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
           blockSize={13}
           year={calendarYear}
         />

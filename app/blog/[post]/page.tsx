@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -17,6 +17,10 @@ import { HiCalendar, HiChat } from "react-icons/hi";
 import { sanityFetch } from "@/lib/sanity.client";
 import { readTime } from "@/app/utils/readTime";
 import PageHeading from "@/app/components/shared/PageHeading";
+import JsonLd from "@/app/components/shared/JsonLd";
+import { buildMetadata, pageTitle, truncateText } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, schemaGraph } from "@/lib/schema";
+import { postSummaries } from "@/lib/post-facts";
 
 type Params = Promise<{ post: string }>;
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
@@ -41,41 +45,20 @@ export async function generateMetadata(props: {
     notFound();
   }
 
-  return {
-    title: `${post.title}`,
-    metadataBase: new URL(`https://legendsumeet.in/blog/${post.slug}`),
-    description: post.description,
-    publisher: post.author.name,
+  const publishedTime = post.date || post._createdAt;
+  const modifiedTime = post._updatedAt || publishedTime;
+
+  return buildMetadata({
+    title: pageTitle(post.title),
+    description: truncateText(post.description, 160),
+    path: `/blog/${slug}`,
+    canonicalUrl: post.canonicalLink,
+    type: "article",
     keywords: post.tags,
-    alternates: {
-      canonical:
-        post.canonicalLink || `https://legendsumeet.in/blog/${post.slug}`,
-    },
-    openGraph: {
-      images:
-        urlFor(post.coverImage?.image).width(1200).height(630).url() ||
-        fallbackImage,
-      url: `https://legendsumeet.in/blog/${post.slug}`,
-      title: post.title,
-      description: post.description,
-      type: "article",
-      siteName: "legendsumeet.in",
-      authors: post.author.name,
-      tags: post.tags,
-      publishedTime: post._createdAt,
-      modifiedTime: post._updatedAt || "",
-    },
-    twitter: {
-      title: post.title,
-      description: post.description,
-      images:
-        urlFor(post.coverImage?.image).width(680).height(340).url() ||
-        fallbackImage,
-      creator: `@${post.author.twitterUrl.split("twitter.com/")[1]}`,
-      site: `@${post.author.twitterUrl.split("twitter.com/")[1]}`,
-      card: "summary_large_image",
-    },
-  };
+    publishedTime,
+    modifiedTime,
+    tags: post.tags,
+  });
 }
 
 export default async function Post(props: {
@@ -90,14 +73,35 @@ export default async function Post(props: {
     qParams: { slug },
   });
 
-  const words = toPlainText(post.body);
-
   if (!post) {
     notFound();
   }
 
+  const words = toPlainText(post.body);
+  const publishedTime = post.date || post._createdAt;
+  const modifiedTime = post._updatedAt || publishedTime;
+  const answerSummary = postSummaries[slug] ?? post.description;
+
   return (
     <main className="max-w-7xl mx-auto md:px-16 px-6">
+      <JsonLd
+        data={schemaGraph(
+          articleSchema({
+            title: post.title,
+            slug,
+            description: answerSummary,
+            image: post.coverImage?.image,
+            datePublished: publishedTime,
+            dateModified: modifiedTime,
+            tags: post.tags,
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Writing", path: "/blog" },
+            { name: post.title, path: `/blog/${slug}` },
+          ]),
+        )}
+      />
       <header>
         <Slide className="relative flex items-center gap-x-2 border-b dark:border-zinc-800 border-zinc-200 pb-8">
           <Link
@@ -119,13 +123,19 @@ export default async function Post(props: {
           <div className="min-h-full lg:border-r border-r-0 dark:border-zinc-800 border-zinc-200 pt-10 pb-4 lg:pr-6 px-0">
             <div className="flex items-center flex-wrap gap-4 text-md mb-8 dark:text-zinc-400 text-zinc-600">
               <div className="flex items-center gap-x-2">
-                <HiCalendar />
-                <time dateTime={post.date ? post.date : post._createdAt}>
-                  {post.date
-                    ? formatDate(post.date)
-                    : formatDate(post._createdAt)}
+                <HiCalendar aria-hidden="true" />
+                <time dateTime={publishedTime}>
+                  Published {formatDate(publishedTime)}
                 </time>
               </div>
+              {post._updatedAt ? (
+                <div className="flex items-center gap-x-2">
+                  <BiTime aria-hidden="true" />
+                  <time dateTime={modifiedTime}>
+                    Updated {formatDate(modifiedTime)}
+                  </time>
+                </div>
+              ) : null}
               <Link
                 href="#comments"
                 className="flex items-center gap-x-2 dark:text-primary-color text-tertiary-color"
@@ -139,17 +149,19 @@ export default async function Post(props: {
               </div>
             </div>
 
-            <PageHeading title={post.title} description={post.description} />
+            <PageHeading title={post.title} description={answerSummary} />
 
             <div className="relative w-full h-40 pt-[52.5%]">
               <Image
                 className="rounded-xl border dark:border-zinc-800 border-zinc-100 object-cover"
-                layout="fill"
+                fill
+                sizes="(min-width: 1024px) 75vw, 100vw"
                 src={post.coverImage?.image || fallbackImage}
-                alt={post.coverImage?.alt || post.title}
-                quality={100}
-                placeholder={post.coverImage?.lqip ? `blur` : "empty"}
+                alt={post.coverImage?.alt || `${post.title} cover image`}
+                quality={80}
+                placeholder={post.coverImage?.lqip ? "blur" : "empty"}
                 blurDataURL={post.coverImage?.lqip || ""}
+                priority
               />
             </div>
 
@@ -160,9 +172,9 @@ export default async function Post(props: {
 
           <aside className="flex flex-col lg:max-h-full h-max gap-y-8 sticky top-2 bottom-auto right-0 py-10 lg:px-6 px-0">
             <section className="border-b dark:border-zinc-800 border-zinc-200 pb-10">
-              <p className="dark:text-zinc-400 text-zinc-500 text-sm">
+              <h2 className="dark:text-zinc-400 text-zinc-500 text-sm">
                 Written By
-              </p>
+              </h2>
               <address className="flex items-center gap-x-3 mt-4 not-italic">
                 <div className="relative w-12 h-12">
                   <Image
@@ -171,11 +183,12 @@ export default async function Post(props: {
                       .height(80)
                       .url()}
                     alt={post.author.photo.alt}
-                    layout="fill"
+                    fill
+                    sizes="48px"
                     className="dark:bg-zinc-800 bg-zinc-300 rounded-full object-cover"
                   />
                 </div>
-                <div rel="author">
+                <div>
                   <h3 className="font-semibold text-lg tracking-tight">
                     {post.author.name}
                   </h3>
@@ -187,14 +200,20 @@ export default async function Post(props: {
                   >
                     {`@${post.author.twitterUrl.split("twitter.com/")[1]}`}
                   </a>
+                  <Link
+                    href="/about"
+                    className="block text-sm mt-1 hover:text-primary-color"
+                  >
+                    About the author
+                  </Link>
                 </div>
               </address>
             </section>
 
             <section className="border-b dark:border-zinc-800 border-zinc-200 pb-10">
-              <h3 className="text-xl font-semibold tracking-tight mb-4">
+              <h2 className="text-xl font-semibold tracking-tight mb-4">
                 Tags
-              </h3>
+              </h2>
               <ul className="flex flex-wrap items-center gap-2 tracking-tight">
                 {post.tags.map((tag, id) => (
                   <li
@@ -214,9 +233,9 @@ export default async function Post(props: {
             />
 
             <section className="border-b dark:border-zinc-800 border-zinc-200 pb-10">
-              <h3 className="text-xl font-semibold tracking-tight mb-4">
+              <h2 className="text-xl font-semibold tracking-tight mb-4">
                 Featured
-              </h3>
+              </h2>
               <FeaturedPosts params={params.post} />
             </section>
           </aside>
@@ -227,17 +246,29 @@ export default async function Post(props: {
         id="comments"
         className="max-w-3xl mt-10 lg:border-t dark:border-zinc-800 border-zinc-200 lg:py-10 pt-0"
       >
-        <h3 className="lg:text-4xl text-3xl font-semibold tracking-tight mb-8">
+        <h2 className="lg:text-4xl text-3xl font-semibold tracking-tight mb-8">
           Comments
-        </h3>
+        </h2>
         <Comments />
       </section>
 
-      <section className="max-w-3xl lg:py-10 pt-0">
-        <h3 className="lg:text-4xl text-3xl font-semibold tracking-tight mb-8">
-          Support
-        </h3>
-      </section>
+      <nav
+        aria-label="Related pages"
+        className="max-w-3xl lg:py-10 pt-0 flex flex-wrap gap-x-6 gap-y-3"
+      >
+        <Link href="/blog" className="hover:text-primary-color underline">
+          More AI engineering articles
+        </Link>
+        <Link href="/projects" className="hover:text-primary-color underline">
+          View projects
+        </Link>
+        <Link href="/about" className="hover:text-primary-color underline">
+          About Sumeet Vishwakarma
+        </Link>
+        <Link href="/contact" className="hover:text-primary-color underline">
+          Contact Sumeet
+        </Link>
+      </nav>
     </main>
   );
 }

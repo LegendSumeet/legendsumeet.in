@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import { postsQuery } from "@/lib/sanity.query";
 import type { PostType } from "@/types";
 import { sanityFetch } from "@/lib/sanity.client";
@@ -32,8 +32,9 @@ export default async function FeaturedPosts({ params }: { params?: string }) {
                 height={230}
                 placeholder={post.coverImage ? "blur" : "empty"}
                 blurDataURL={post.coverImage?.lqip || ""}
-                quality={100}
+                quality={80}
                 loading="lazy"
+                sizes="(min-width: 1024px) 400px, 100vw"
               />
               <div className="max-w-lg">
                 <h2 className="max-w-sm text-lg tracking-tight mb-4">

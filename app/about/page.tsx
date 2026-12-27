@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Metadata } from "next";
 import { profileQuery } from "@/lib/sanity.query";
 import type { ProfileType } from "@/types";
 import { PortableText } from "@portabletext/react";
@@ -10,21 +9,27 @@ import Usage from "../components/pages/Usage";
 import { Slide } from "../animation/Slide";
 import { sanityFetch } from "@/lib/sanity.client";
 import RefLink from "../components/shared/RefLink";
+import JsonLd from "../components/shared/JsonLd";
+import FAQ from "../components/shared/FAQ";
+import { aboutFaqs } from "@/lib/faq";
+import { buildMetadata } from "@/lib/seo";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  profilePageSchema,
+  schemaGraph,
+} from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "About | Sumeet Vishwakarma",
-  metadataBase: new URL("https://legendsumeet.in/about"),
+export const metadata = buildMetadata({
+  title: "About Sumeet Vishwakarma | AI Full-Stack Software Engineer",
   description:
-    "Learn more about my skills, experience and technical background",
-  openGraph: {
-    title: "About | Sumeet Vishwakarma",
-    url: "https://legendsumeet.in/about",
-    description:
-      "Learn more about my skills, experience and technical background",
-    images:
-      "https://pub-aeb4b56fc7304a9da5d176334162ca95.r2.dev/Black%20and%20Purple%20Modern%20Graphic%20Design%20Business%20Card/1.png",
-  },
-};
+    "Learn about Sumeet Vishwakarma, a Mumbai-based AI Full-Stack Software Engineer building LLM workflows, backend systems, and scalable web applications.",
+  path: "/about",
+  type: "profile",
+});
+
+const answerSummary =
+  "Sumeet Vishwakarma is an AI Full-Stack Software Engineer and Founding Engineer at Phablo AI in Mumbai, India. He designs production-grade backend systems, LLM-powered workflows, and intelligent automation pipelines, with experience spanning RAG, AI agents, NestJS, PostgreSQL, React, Flutter, and cloud infrastructure.";
 
 export default async function About() {
   const profile: ProfileType = await sanityFetch({
@@ -34,15 +39,28 @@ export default async function About() {
 
   return (
     <main className="relative lg:max-w-7xl mx-auto max-w-3xl md:px-16 px-6">
+      <JsonLd
+        data={schemaGraph(
+          profilePageSchema("/about", "About Sumeet Vishwakarma"),
+          faqSchema(aboutFaqs),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        )}
+      />
       <div key={profile?._id}>
         <section className="relative grid lg:grid-cols-custom grid-cols-1 gap-x-6 justify-items-center">
           <div className="order-2 lg:order-none">
             <Slide>
               <h1 className="font-incognito font-semibold tracking-tight sm:text-5xl text-3xl lg:leading-tight basis-1/2 mb-8">
-                I&apos;m {profile?.fullName ?? "John Doe"}. I live in{" "}
-                {profile?.location ?? "'X'"}, where I build the future.
+                I&apos;m {profile?.fullName ?? "Sumeet Vishwakarma"}. I live in{" "}
+                {profile?.location ?? "Mumbai, India"}, where I build the future.
               </h1>
 
+              <p className="mb-6 text-lg dark:text-zinc-300 text-zinc-700 leading-relaxed">
+                {answerSummary}
+              </p>
               <div className="dark:text-zinc-400 text-zinc-600 leading-relaxed">
                 {profile?.fullBio ? (
                   <PortableText
@@ -65,8 +83,8 @@ export default async function About() {
                     src={profile?.profileImage.image}
                     width={400}
                     height={400}
-                    quality={100}
-                    alt={profile?.profileImage.alt}
+                    quality={80}
+                    alt={profile?.profileImage.alt || "Sumeet Vishwakarma"}
                     placeholder="blur"
                     blurDataURL={profile?.profileImage.lqip}
                     priority
@@ -111,6 +129,7 @@ export default async function About() {
           <Usage />
         </Slide>
         <Heroes />
+        <FAQ />
       </div>
     </main>
   );

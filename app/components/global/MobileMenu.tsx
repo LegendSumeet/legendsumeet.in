@@ -7,6 +7,7 @@ import {
   HiBeaker,
   HiBookmarkAlt,
   HiCamera,
+  HiMail,
   HiOutlineX,
   HiUser,
 } from "react-icons/hi";
@@ -34,6 +35,11 @@ export default function MobileMenu() {
       title: "Photos",
       href: "/photos",
       icon: HiCamera,
+    },
+    {
+      title: "Contact",
+      href: "/contact",
+      icon: HiMail,
     },
   ];
 
@@ -63,8 +69,17 @@ export default function MobileMenu() {
         }`}
       >
         <div className="flex items-center justify-between mt-6 px-8">
-          <Link href="/" onClick={onToggleNav}>
-            <Image src={Logo} width={35} height={35} alt="logo" />
+          <Link
+            href="/"
+            onClick={onToggleNav}
+            aria-label="Sumeet Vishwakarma — home"
+          >
+            <Image
+              src={Logo}
+              width={35}
+              height={35}
+              alt="Sumeet Vishwakarma"
+            />
           </Link>
 
           <button

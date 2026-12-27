@@ -1,9 +1,12 @@
-import { Metadata } from "next";
 import NotFoundComponent from "../components/shared/NotFound";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Post Not Found",
-};
+export const metadata = buildMetadata({
+  title: "Article Not Found | Sumeet Vishwakarma",
+  description: "The requested article could not be found on legendsumeet.in.",
+  path: "/blog/not-found",
+  noindex: true,
+});
 
 export default function PostNotFound() {
   return (

@@ -13,11 +13,11 @@ export default function ImageComponent({ src, alt }: imageProp) {
       src={urlFor(src).url()}
       alt={alt}
       loading="lazy"
-      width={1920}
-      height={1080}
+      width={1200}
+      height={800}
       placeholder="blur"
-      quality={100}
-      sizes="100vw"
+      quality={80}
+      sizes="(min-width: 1024px) 768px, 100vw"
       blurDataURL={urlFor(src).blur(10).quality(10).url()}
     />
   );

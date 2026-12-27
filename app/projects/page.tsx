@@ -1,25 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Metadata } from "next";
 import { projectsQuery } from "@/lib/sanity.query";
 import type { ProjectType } from "@/types";
 import EmptyState from "../components/shared/EmptyState";
 import { Slide } from "../animation/Slide";
 import { sanityFetch } from "@/lib/sanity.client";
 import PageHeading from "../components/shared/PageHeading";
+import JsonLd from "../components/shared/JsonLd";
+import { buildMetadata } from "@/lib/seo";
+import {
+  breadcrumbSchema,
+  collectionPageSchema,
+  schemaGraph,
+} from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Project | Sumeet Vishwakarma",
-  metadataBase: new URL("https://legendsumeet.in/projects"),
-  description: "Explore projects built by Sumeet Vishwakarma",
-  openGraph: {
-    title: "Projects | Sumeet Vishwakarma",
-    url: "https://legendsumeet.in/projects",
-    description: "Explore projects built by Sumeet Vishwakarma",
-    images:
-      "https://pub-aeb4b56fc7304a9da5d176334162ca95.r2.dev/Black%20and%20Purple%20Modern%20Graphic%20Design%20Business%20Card/4.png",
-  },
-};
+export const metadata = buildMetadata({
+  title: "AI & Full-Stack Project Portfolio | Sumeet Vishwakarma",
+  description:
+    "Explore AI and full-stack projects by Sumeet Vishwakarma, including RawLens and SearchGPT, with verified architecture, technology, and project links.",
+  path: "/projects",
+});
 
 export default async function Project() {
   const projects: ProjectType[] = await sanityFetch({
@@ -29,6 +29,24 @@ export default async function Project() {
 
   return (
     <main className="max-w-7xl mx-auto md:px-16 px-6">
+      <JsonLd
+        data={schemaGraph(
+          collectionPageSchema({
+            path: "/projects",
+            name: "Projects by Sumeet Vishwakarma",
+            description:
+              "AI and full-stack software projects by Sumeet Vishwakarma.",
+            items: projects.map((project) => ({
+              name: project.name,
+              path: `/projects/${project.slug}`,
+            })),
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+          ]),
+        )}
+      />
       <PageHeading
         title="Projects"
         description="I've worked on tons of little projects over the years but these are the ones that I'm most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas on how it can be improved."
@@ -48,7 +66,7 @@ export default async function Project() {
                     src={project.logo}
                     width={60}
                     height={60}
-                    alt={project.name}
+                    alt={`${project.name} project logo`}
                     className="dark:bg-zinc-800 bg-zinc-100 rounded-md p-2"
                   />
                 ) : (

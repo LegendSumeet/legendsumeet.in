@@ -18,6 +18,7 @@ const postField = groq`
 
 export const profileQuery = groq`*[_type == "profile"][0]{
   _id,
+  _updatedAt,
   fullName,
   headline,
   profileImage {
@@ -55,7 +56,10 @@ export const projectsQuery = groq`*[_type == "project"] | order(_createdAt desc)
 
 export const singleProjectQuery = groq`*[_type == "project" && slug.current == $slug][0]{
   _id,
+  _createdAt,
+  _updatedAt,
   name,
+  "slug": slug.current,
   projectUrl,
   repository,
   coverImage {
@@ -82,7 +86,7 @@ export const featuredPostsQuery = groq`*[_type == "Post" && featured == true] | 
   ${postField}
 }`;
 
-export const singlePostQuery = groq`*[_type == "Post" && slug.current == $slug][0]{
+export const singlePostQuery = groq`*[_type == "Post" && slug.current == $slug && isPublished == true][0]{
   ${postField},
   _updatedAt,
   canonicalLink,
@@ -98,5 +102,19 @@ export const singlePostQuery = groq`*[_type == "Post" && slug.current == $slug][
   },
   body,
 }`;
+
+export const sitemapProjectsQuery = groq`*[_type == "project" && defined(slug.current)] | order(_updatedAt desc){
+  "slug": slug.current,
+  _updatedAt
+}`;
+
+export const sitemapPostsQuery = groq`*[_type == "Post" && isPublished == true && defined(slug.current)] | order(_updatedAt desc){
+  "slug": slug.current,
+  _updatedAt,
+  _createdAt,
+  date
+}`;
+
+export const sitemapProfileQuery = groq`*[_type == "profile"][0]{ _updatedAt }`;
 
 export const heroesQuery = groq`*[_type == "heroe"] | order(_createdAt asc) { _id, _createdAt, name, url, met }`;

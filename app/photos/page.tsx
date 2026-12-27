@@ -1,7 +1,13 @@
 import { Slide } from "../animation/Slide";
 import Image from "next/image";
-import { Metadata } from "next";
 import PageHeading from "@/app/components/shared/PageHeading";
+import { buildMetadata } from "@/lib/seo";
+import {
+  breadcrumbSchema,
+  collectionPageSchema,
+  schemaGraph,
+} from "@/lib/schema";
+import JsonLd from "@/app/components/shared/JsonLd";
 
 const images = [
   {
@@ -18,25 +24,34 @@ const images = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Photos | LegendSumeet",
-  metadataBase: new URL("https://legendsumeet.in/photos"),
-  description: "Explore photos taken by Victor Eke",
-  openGraph: {
-    title: "Photos | Victor Eke",
-    url: "https://legendsumeet.in/photos",
-    description: "Explore photos taken by Victor Eke",
-    images:
-      "https://pub-aeb4b56fc7304a9da5d176334162ca95.r2.dev/Black%20and%20Purple%20Modern%20Graphic%20Design%20Business%20Card/3.png",
-  },
-};
+export const metadata = buildMetadata({
+  title: "Guitar & Photography Moments Gallery | Sumeet Vishwakarma",
+  description:
+    "Explore photos by Sumeet Vishwakarma, a Mumbai-based AI Full-Stack Software Engineer. This gallery currently features candid moments with a guitar.",
+  path: "/photos",
+});
 
 export default function Photos() {
   return (
     <main className="max-w-7xl mx-auto md:px-16 px-6 lg:mt-32 mt-20">
+      <JsonLd
+        data={schemaGraph(
+          collectionPageSchema({
+            path: "/photos",
+            name: "Photos by Sumeet Vishwakarma",
+            description:
+              "A small collection of photographs featuring guitar moments.",
+            items: [],
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Photos", path: "/photos" },
+          ]),
+        )}
+      />
       <PageHeading
         title="Photos"
-        description="This page is still under construction..."
+        description="Sumeet Vishwakarma’s photo gallery currently features a small collection of guitar moments. This page is intentionally lightweight while the gallery is being expanded; visit again for new photographs from the Mumbai-based AI engineer and full-stack product builder."
       />
       <figure className="my-6">
         <Slide delay={0.12} className="flex flex-wrap gap-2">
@@ -44,9 +59,12 @@ export default function Photos() {
             <Image
               key={image.id}
               src={image.src}
-              alt="playing guitar"
+              alt={`Sumeet Vishwakarma playing guitar — photo ${image.id}`}
               width={350}
               height={800}
+              quality={80}
+              sizes="(min-width: 768px) 350px, 100vw"
+              loading="lazy"
               className="dark:bg-primary-bg bg-secondary-bg"
             />
           ))}

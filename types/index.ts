@@ -19,6 +19,7 @@ export interface QuizValueProps {
 
 export type ProfileType = {
   _id: string;
+  _updatedAt?: string;
   fullName: string;
   headline: string;
   profileImage: {
@@ -48,6 +49,8 @@ export type JobType = {
 
 export type ProjectType = {
   _id: string;
+  _createdAt?: string;
+  _updatedAt?: string;
   name: string;
   slug: string;
   tagline: string;

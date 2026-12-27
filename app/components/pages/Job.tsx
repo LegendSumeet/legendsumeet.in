@@ -48,16 +48,21 @@ export default async function Job() {
                 <div className="flex flex-col items-start">
                   <h3 className="text-xl font-semibold">{job.name}</h3>
                   <p>{job.jobTitle}</p>
-                  <time className="text-sm text-zinc-500 mt-2 tracking-widest uppercase">
-                    {formatDate(job.startDate)} –{" "}
+                  <div className="text-sm text-zinc-500 mt-2 tracking-widest uppercase">
+                    <time dateTime={job.startDate}>
+                      {formatDate(job.startDate)}
+                    </time>{" "}
+                    –{" "}
                     {job.endDate ? (
-                      formatDate(job.endDate)
+                      <time dateTime={job.endDate}>
+                        {formatDate(job.endDate)}
+                      </time>
                     ) : (
                       <span className="dark:text-primary-color text-tertiary-color">
                         Present
                       </span>
                     )}
-                  </time>
+                  </div>
                   <p className="tracking-tight dark:text-zinc-400 text-zinc-600 my-4">
                     {job.description}
                   </p>

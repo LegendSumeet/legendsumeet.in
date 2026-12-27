@@ -21,7 +21,10 @@ export default function EasterEgg({ isMet }: { isMet: boolean }) {
 
   return (
     <>
-      <button onClick={toggleImage}>
+      <button
+        onClick={toggleImage}
+        aria-label={isMet ? "Mark hero as not met" : "Mark hero as met"}
+      >
         {isMet !== true ? (
           <BiCheckbox
             className="text-3xl dark:text-zinc-300 text-zinc-600"
@@ -42,8 +45,8 @@ export default function EasterEgg({ isMet }: { isMet: boolean }) {
         src={funImage}
         width={250}
         height={250}
-        quality={100}
-        alt="yeah right"
+        quality={80}
+        alt="Easter egg: yeah right"
       />
     </>
   );

@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 import { postsQuery } from "@/lib/sanity.query";
 import { PostType } from "@/types";
@@ -23,7 +23,7 @@ export default async function Posts() {
     <section>
       {posts.length > 0 ? (
         <div className="flex flex-col lg:max-w-[950px] max-w-full lg:gap-y-8 gap-y-12 mb-12">
-          {posts.map((post) =>
+          {posts.map((post, index) =>
             post.isPublished !== true ? null : (
               <article key={post._id}>
                 <Link
@@ -34,8 +34,11 @@ export default async function Posts() {
                     <Image
                       src={post.coverImage?.image || fallbackImage}
                       className="dark:bg-zinc-800 bg-zinc-100 rounded-md object-cover group-hover:scale-125 duration-300"
-                      alt={post.coverImage?.alt || post.title}
-                      layout="fill"
+                      alt={post.coverImage?.alt || `${post.title} cover image`}
+                      fill
+                      sizes="(min-width: 1024px) 450px, 100vw"
+                      quality={80}
+                      priority={index === 0}
                       placeholder={post.coverImage ? "blur" : "empty"}
                       blurDataURL={post.coverImage?.lqip || ""}
                     />

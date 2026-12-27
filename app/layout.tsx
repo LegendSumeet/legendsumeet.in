@@ -1,6 +1,4 @@
 import "@/app/styles/globals.css";
-import Script from "next/script";
-import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { incognito } from "./assets/font/font";
 import { gitlabmono } from "./assets/font/font";
@@ -9,7 +7,9 @@ import Footer from "./components/global/Footer";
 import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Head from "next/head";
+import JsonLd from "@/app/components/shared/JsonLd";
+import { buildMetadata, siteConfig } from "@/lib/seo";
+import { siteIdentityGraph } from "@/lib/schema";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,32 +17,11 @@ const inter = Inter({
   variable: "--inter",
 });
 
-const options = {
-  title: "Sumeet Vishwakarma | Full Stack Developer",
-  description:
-    "Sumeet Vishwakarma is a Software Developer and Technical Writer who is passionate about building solutions and contributing to open source communities",
-  url: "https://legendsumeet.in",
-  ogImage:
-    "https://pub-aeb4b56fc7304a9da5d176334162ca95.r2.dev/Black%20and%20Purple%20Modern%20Graphic%20Design%20Business%20Card/1.png",
-};
-
-export const metadata: Metadata = {
-  title: options.title,
-  metadataBase: new URL(options.url),
-  description: options.description,
-  openGraph: {
-    title: options.title,
-    url: options.url,
-    siteName: "legendsumeet",
-    locale: "en-US",
-    type: "website",
-    description: options.description,
-    images: options.ogImage,
-  },
-  alternates: {
-    canonical: options.url,
-  },
-};
+export const metadata = buildMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+});
 
 export default function RootLayout({
   children,
@@ -51,9 +30,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <Head>
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-      </Head>
+      <head>
+        <JsonLd data={siteIdentityGraph} />
+      </head>
       <body
         className={`${incognito.variable} ${inter.className} ${gitlabmono.variable} dark:bg-zinc-900 bg-white dark:text-white text-zinc-700`}
       >

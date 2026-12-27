@@ -6,6 +6,18 @@ import Social from "./components/shared/Social";
 import { Slide } from "./animation/Slide";
 import { sanityFetch } from "@/lib/sanity.client";
 import ContributionGraph from "./components/pages/GithubCalendarComponent";
+import JsonLd from "./components/shared/JsonLd";
+import { buildMetadata, siteConfig } from "@/lib/seo";
+import { profilePageSchema, schemaGraph } from "@/lib/schema";
+
+export const metadata = buildMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+});
+
+const answerSummary =
+  "Sumeet Vishwakarma is a Founding Engineer and AI Full-Stack Software Engineer based in Mumbai, Maharashtra, India. He builds production-ready AI applications, RAG pipelines, LLM agents, and scalable SaaS platforms using TypeScript, Python, NestJS, PostgreSQL, React, and cloud-native infrastructure.";
 
 export default async function Home() {
   const profile: ProfileType = await sanityFetch({
@@ -15,6 +27,11 @@ export default async function Home() {
 
   return (
     <main className="max-w-7xl mx-auto md:px-16 px-6 lg:mt-32 mt-20">
+      <JsonLd
+        data={schemaGraph(
+          profilePageSchema("/", "Sumeet Vishwakarma — AI Full-Stack Engineer"),
+        )}
+      />
       <section className="flex xl:flex-row flex-col xl:items-center items-start xl:justify-center justify-between gap-x-12 mb-16">
         <div key={profile?._id} className="lg:max-w-2xl max-w-2xl">
           <Slide>
@@ -23,6 +40,9 @@ export default async function Home() {
             </h1>
             <p className="text-base dark:text-zinc-400 text-zinc-600 leading-relaxed">
               {profile?.shortBio ?? "Short bio description"}
+            </p>
+            <p className="mt-4 text-base dark:text-zinc-400 text-zinc-600 leading-relaxed">
+              {answerSummary}
             </p>
           </Slide>
           <Slide delay={0.1}>

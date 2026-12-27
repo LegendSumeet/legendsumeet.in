@@ -1,0 +1,30 @@
+# Sumeet Vishwakarma
+
+> Sumeet Vishwakarma is a Founding Engineer and AI Full-Stack Software Engineer based in Mumbai, Maharashtra, India, building production-ready AI applications, LLM systems, and scalable SaaS platforms.
+
+## About
+
+- [About Sumeet Vishwakarma](https://legendsumeet.in/about): Biography, current role at Phablo AI, work experience, University of Mumbai education, engineering stack, and frequently asked questions.
+- [Contact Sumeet Vishwakarma](https://legendsumeet.in/contact): Verified email, LinkedIn, GitHub, and X contact options.
+
+## Flagship Projects
+
+- [RawLens — AI Search Readability Scanner](https://legendsumeet.in/projects/rawlens-ai): Compares raw server HTML with the rendered browser DOM to find content hidden from non-JavaScript AI crawlers and generates verified fixes.
+- [RawLens live product](https://rawlens.in/): Runs a dual-pass AI readability scan with SSR, Schema.org, robots.txt, and Shopify remediation bundles.
+- [SearchGPT - Ask Anything](https://legendsumeet.in/projects/searchgpt): An AI-powered web research assistant that searches, analyzes, and summarizes web information into structured results.
+- [SearchGPT on Google Play](https://play.google.com/store/apps/details?id=com.legendsumeet.searchgpt): The published Android application listing.
+
+## Writing
+
+- [Architectural Blueprints for Enterprise AI in 2026](https://legendsumeet.in/blog/architectural-blueprints-for-enterprise-ai-in-2026-a-visual-guide-to-rag-fine-tuning-and-agentic-systems): A visual guide to choosing and combining RAG, fine-tuning, and AI agents in enterprise systems.
+- [Demystifying Retrieval-Augmented Generation (RAG)](https://legendsumeet.in/blog/rag): An explanation of how retrieval grounds LLM responses in external knowledge and reduces hallucinations.
+
+## Profiles & Contact
+
+- [GitHub](https://github.com/legendsumeet): Public code and developer profile for legendsumeet.
+- [LinkedIn](https://linkedin.com/in/sumeetvishwakarma): Professional profile for Sumeet Vishwakarma.
+- [X](https://twitter.com/devsumeet01): Verified X profile used by the portfolio.
+- [Instagram](https://instagram.com/legendsumeet): Personal profile linked from the portfolio.
+- [Email](mailto:vishwakarmasumeet01@gmail.com): Direct email contact listed in the site profile.
+
+<!-- TODO: Add a verified npm profile URL if one is published in the repository. -->
