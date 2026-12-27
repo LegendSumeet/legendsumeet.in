@@ -12,11 +12,11 @@ export const siteConfig = {
     "Sumeet Vishwakarma is a Founding Engineer and AI Full-Stack Software Engineer in Mumbai, building production AI systems, LLM workflows, and SaaS platforms.",
   image:
     "https://cdn.sanity.io/images/udtg8b8i/production/035b64495edea842009f053ba667a0ef5bc58cd5-1360x1700.png",
-  twitterHandle: "@devsumeet01",
+  twitterHandle: "@legendsumeet",
   social: {
     github: "https://github.com/legendsumeet",
     linkedin: "https://linkedin.com/in/sumeetvishwakarma",
-    x: "https://twitter.com/devsumeet01",
+    x: "https://twitter.com/legendsumeet",
     instagram: "https://instagram.com/legendsumeet",
   },
   employer: {
@@ -118,6 +118,14 @@ export function buildMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type,
+      images: [
+        {
+          url: `${siteConfig.url}${path === "/" ? "/opengraph-image" : `${path.replace(/\/$/, "")}/opengraph-image`}`,
+          width: 1200,
+          height: 630,
+          alt: `${siteConfig.name} — ${socialTitle}`,
+        },
+      ],
       ...(type === "article"
         ? {
             publishedTime,
@@ -133,6 +141,9 @@ export function buildMetadata({
       description: socialDescription,
       creator: siteConfig.twitterHandle,
       site: siteConfig.twitterHandle,
+      images: [
+        `${siteConfig.url}${path === "/" ? "/opengraph-image" : `${path.replace(/\/$/, "")}/opengraph-image`}`,
+      ],
     },
   };
 }

@@ -26,7 +26,7 @@ export const socialLinks = [
   {
     id: 2,
     name: "X",
-    url: "https://twitter.com/devsumeet01",
+    url: "https://twitter.com/legendsumeet",
     icon: FaSquareXTwitter,
     status: "social",
   },

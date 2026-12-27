@@ -78,7 +78,7 @@ export default async function Contact() {
           rel="noopener noreferrer"
           className="block py-6 hover:text-primary-color"
         >
-          X — @devsumeet01
+          X — @legendsumeet
         </a>
       </section>
 

@@ -23,7 +23,7 @@
 
 - [GitHub](https://github.com/legendsumeet): Public code and developer profile for legendsumeet.
 - [LinkedIn](https://linkedin.com/in/sumeetvishwakarma): Professional profile for Sumeet Vishwakarma.
-- [X](https://twitter.com/devsumeet01): Verified X profile used by the portfolio.
+- [X](https://twitter.com/legendsumeet): Verified X profile used by the portfolio.
 - [Instagram](https://instagram.com/legendsumeet): Personal profile linked from the portfolio.
 - [Email](mailto:vishwakarmasumeet01@gmail.com): Direct email contact listed in the site profile.
 

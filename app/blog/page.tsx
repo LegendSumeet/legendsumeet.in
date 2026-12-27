@@ -50,7 +50,7 @@ export default async function Blog() {
       />
       <PageHeading
         title="AI engineering, explained visually"
-        description="Sumeet Vishwakarma writes about retrieval-augmented generation, enterprise AI architecture, and production-ready LLM systems. These articles break down RAG, fine-tuning, and AI agents with practical explanations for engineers building reliable AI applications, focusing on how each architecture works and when to use it."
+        description="Sumeet Vishwakarma is a Mumbai-based Founding Engineer writing about retrieval-augmented generation, enterprise AI architecture, and production LLM systems. Explore practical guides to RAG, fine-tuning, and AI agents."
       >
         <Social type="publication" />
       </PageHeading>
