@@ -9,6 +9,6 @@ export default function Image() {
     eyebrow: "Photos",
     title: "Moments beyond the code.",
     description:
-      "A small photo collection from Sumeet Vishwakarma, including moments with a guitar.",
+      "Photos and personal moments from Sumeet Vishwakarma, a Mumbai-based Founding Engineer.",
   });
 }

@@ -1,7 +1,6 @@
-import { BiDetail } from "react-icons/bi";
+import Link from "next/link";
 import Posts from "../components/pages/Posts";
 import Social from "../components/shared/Social";
-import { Slide } from "../animation/Slide";
 import PageHeading from "@/app/components/shared/PageHeading";
 import JsonLd from "@/app/components/shared/JsonLd";
 import { sanityFetch } from "@/lib/sanity.client";
@@ -17,7 +16,7 @@ import {
 export const metadata = buildMetadata({
   title: "AI Engineering & RAG Articles | Sumeet Vishwakarma",
   description:
-    "Read Sumeet Vishwakarma's writing on retrieval-augmented generation, enterprise AI architecture, and production-ready AI systems, with practical explanations.",
+    "Read Sumeet Vishwakarma's practical writing on RAG, enterprise AI architecture, and production AI, including retrieval, fine-tuning, and agentic systems.",
   path: "/blog",
 });
 
@@ -49,19 +48,23 @@ export default async function Blog() {
         )}
       />
       <PageHeading
-        title="AI engineering, explained visually"
-        description="Sumeet Vishwakarma is a Mumbai-based Founding Engineer writing about retrieval-augmented generation, enterprise AI architecture, and production LLM systems. Explore practical guides to RAG, fine-tuning, and AI agents."
+        title="Writing on AI systems that work in production"
+        description="Sumeet Vishwakarma writes practical guides on RAG, LLM agents, and enterprise AI architecture, based on the systems and products he builds."
       >
         <Social type="publication" />
       </PageHeading>
-
-      <Slide delay={0.1}>
-        <div className="flex items-center gap-x-3 mb-8">
-          <BiDetail />
-          <h2 className="text-xl font-semibold tracking-tight">Explore All</h2>
-        </div>
-        <Posts />
-      </Slide>
+      <Posts />
+      <nav aria-label="Related pages" className="mt-12 flex flex-wrap gap-x-5 gap-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+        <Link href="/work" className="text-sm underline underline-offset-4 hover:text-secondary-color">
+          Explore case studies
+        </Link>
+        <Link href="/about" className="text-sm underline underline-offset-4 hover:text-secondary-color">
+          About Sumeet Vishwakarma
+        </Link>
+        <Link href="/contact" className="text-sm underline underline-offset-4 hover:text-secondary-color">
+          Contact Sumeet
+        </Link>
+      </nav>
     </main>
   );
 }

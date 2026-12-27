@@ -6,7 +6,7 @@ import type { PostType } from "@/types";
 import { singlePostQuery } from "@/lib/sanity.query";
 import { PortableText, toPlainText } from "@portabletext/react";
 import { CustomPortableText } from "../../components/shared/CustomPortableText";
-import { BiChevronRight, BiSolidTime, BiTime } from "react-icons/bi";
+import { BiArrowBack, BiSolidTime, BiTime } from "react-icons/bi";
 import { formatDate } from "../../utils/date";
 import SharePost from "../../components/shared/SharePost";
 import FeaturedPosts from "../../components/pages/FeaturedPosts";
@@ -25,9 +25,6 @@ import { postSummaries } from "@/lib/post-facts";
 type Params = Promise<{ post: string }>;
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
-const fallbackImage: string =
-  "https://pub-aeb4b56fc7304a9da5d176334162ca95.r2.dev/Black%20and%20Purple%20Modern%20Graphic%20Design%20Business%20Card/2.png";
-
 // Dynamic metadata for SEO
 export async function generateMetadata(props: {
   params: Params;
@@ -45,14 +42,15 @@ export async function generateMetadata(props: {
     notFound();
   }
 
+  const answerSummary = postSummaries[slug] ?? post.description;
   const publishedTime = post.date || post._createdAt;
   const modifiedTime = post._updatedAt || publishedTime;
 
   return buildMetadata({
     title: pageTitle(post.title),
-    description: truncateText(post.description, 160),
+    description: truncateText(answerSummary, 160),
     path: `/blog/${slug}`,
-    canonicalUrl: post.canonicalLink,
+    canonicalUrl: post.canonicalLink || undefined,
     type: "article",
     keywords: post.tags,
     publishedTime,
@@ -80,10 +78,11 @@ export default async function Post(props: {
   const words = toPlainText(post.body);
   const publishedTime = post.date || post._createdAt;
   const modifiedTime = post._updatedAt || publishedTime;
+  const showUpdated = modifiedTime.slice(0, 10) !== publishedTime.slice(0, 10);
   const answerSummary = postSummaries[slug] ?? post.description;
 
   return (
-    <main className="max-w-7xl mx-auto md:px-16 px-6">
+    <main className="mx-auto max-w-6xl px-6 md:px-12">
       <JsonLd
         data={schemaGraph(
           articleSchema({
@@ -103,32 +102,32 @@ export default async function Post(props: {
         )}
       />
       <header>
-        <Slide className="relative flex items-center gap-x-2 border-b dark:border-zinc-800 border-zinc-200 pb-8">
+        <Slide className="relative flex items-center gap-2 border-b dark:border-zinc-800 border-zinc-200 pb-6">
           <Link
             href="/blog"
-            className="whitespace-nowrap dark:text-zinc-400 text-zinc-400 hover:dark:text-white hover:text-zinc-700 text-sm border-b dark:border-zinc-700 border-zinc-200"
+            className="inline-flex items-center gap-2 whitespace-nowrap text-sm dark:text-zinc-400 text-zinc-500 transition-colors hover:text-secondary-color"
           >
-            cd ..
+            <BiArrowBack aria-hidden="true" /> All articles
           </Link>
-          <BiChevronRight />
-          <p className="text-zinc-400 text-sm truncate">{post.title}</p>
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <p className="truncate text-sm dark:text-zinc-400 text-zinc-500">{post.title}</p>
         </Slide>
       </header>
 
       <article>
         <Slide
-          className="grid lg:grid-cols-[75%,25%] grid-cols-1 relative"
+          className="relative grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-10"
           delay={0.1}
         >
-          <div className="min-h-full lg:border-r border-r-0 dark:border-zinc-800 border-zinc-200 pt-10 pb-4 lg:pr-6 px-0">
-            <div className="flex items-center flex-wrap gap-4 text-md mb-8 dark:text-zinc-400 text-zinc-600">
+          <div className="min-w-0 pt-8 pb-4">
+            <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm dark:text-zinc-400 text-zinc-600">
               <div className="flex items-center gap-x-2">
                 <HiCalendar aria-hidden="true" />
                 <time dateTime={publishedTime}>
                   Published {formatDate(publishedTime)}
                 </time>
               </div>
-              {post._updatedAt ? (
+              {showUpdated ? (
                 <div className="flex items-center gap-x-2">
                   <BiTime aria-hidden="true" />
                   <time dateTime={modifiedTime}>
@@ -151,26 +150,30 @@ export default async function Post(props: {
 
             <PageHeading title={post.title} description={answerSummary} />
 
-            <div className="relative w-full h-40 pt-[52.5%]">
-              <Image
-                className="rounded-xl border dark:border-zinc-800 border-zinc-100 object-cover"
-                fill
-                sizes="(min-width: 1024px) 75vw, 100vw"
-                src={post.coverImage?.image || fallbackImage}
-                alt={post.coverImage?.alt || `${post.title} cover image`}
-                quality={80}
-                placeholder={post.coverImage?.lqip ? "blur" : "empty"}
-                blurDataURL={post.coverImage?.lqip || ""}
-                priority
-              />
+            <div className="relative mt-2 aspect-[16/9] overflow-hidden rounded-xl border dark:border-zinc-800 border-zinc-200 dark:bg-zinc-800 bg-zinc-100">
+              {post.coverImage?.image ? (
+                <Image
+                  className="object-cover"
+                  fill
+                  sizes="(min-width: 1024px) 760px, 100vw"
+                  src={post.coverImage.image}
+                  alt={post.coverImage.alt || `${post.title} cover image`}
+                  quality={80}
+                  placeholder={post.coverImage.lqip ? "blur" : "empty"}
+                  blurDataURL={post.coverImage.lqip || undefined}
+                  priority
+                />
+              ) : (
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-zinc-200 via-zinc-100 to-emerald-100 dark:from-zinc-800 dark:via-zinc-900 dark:to-emerald-950" />
+              )}
             </div>
 
-            <div className="mt-8 dark:text-zinc-400 text-zinc-600 leading-relaxed tracking-tight text-lg">
+            <div className="mt-8 text-base leading-8 tracking-tight dark:text-zinc-300 text-zinc-700 sm:text-lg">
               <PortableText value={post.body} components={CustomPortableText} />
             </div>
           </div>
 
-          <aside className="flex flex-col lg:max-h-full h-max gap-y-8 sticky top-2 bottom-auto right-0 py-10 lg:px-6 px-0">
+          <aside className="flex h-max min-w-0 flex-col gap-y-7 border-t pt-8 dark:border-zinc-800 border-zinc-200 lg:sticky lg:top-8 lg:border-t-0 lg:py-8 lg:pt-8">
             <section className="border-b dark:border-zinc-800 border-zinc-200 pb-10">
               <h2 className="dark:text-zinc-400 text-zinc-500 text-sm">
                 Written By
@@ -182,7 +185,7 @@ export default async function Post(props: {
                       .width(80)
                       .height(80)
                       .url()}
-                    alt={post.author.photo.alt}
+                    alt={post.author.photo.alt || `Profile photo of ${post.author.name}`}
                     fill
                     sizes="48px"
                     className="dark:bg-zinc-800 bg-zinc-300 rounded-full object-cover"
@@ -192,14 +195,16 @@ export default async function Post(props: {
                   <h3 className="font-semibold text-lg tracking-tight">
                     {post.author.name}
                   </h3>
-                  <a
-                    href={post.author.twitterUrl}
-                    className="text-blue-500 text-sm"
-                    rel="noreferrer noopener"
-                    target="_blank"
-                  >
-                    {`@${post.author.twitterUrl.split("twitter.com/")[1]}`}
-                  </a>
+                  {post.author.twitterUrl ? (
+                    <a
+                      href={post.author.twitterUrl}
+                      className="text-sm text-secondary-color hover:underline"
+                      rel="noreferrer noopener"
+                      target="_blank"
+                    >
+                      @{new URL(post.author.twitterUrl).pathname.split("/").filter(Boolean).at(-1)}
+                    </a>
+                  ) : null}
                   <Link
                     href="/about"
                     className="block text-sm mt-1 hover:text-primary-color"
@@ -232,12 +237,7 @@ export default async function Post(props: {
               description={post.description}
             />
 
-            <section className="border-b dark:border-zinc-800 border-zinc-200 pb-10">
-              <h2 className="text-xl font-semibold tracking-tight mb-4">
-                Featured
-              </h2>
-              <FeaturedPosts params={params.post} />
-            </section>
+            <FeaturedPosts params={params.post} />
           </aside>
         </Slide>
       </article>
@@ -259,8 +259,8 @@ export default async function Post(props: {
         <Link href="/blog" className="hover:text-primary-color underline">
           More AI engineering articles
         </Link>
-        <Link href="/projects" className="hover:text-primary-color underline">
-          View projects
+        <Link href="/work" className="hover:text-primary-color underline">
+          Explore case studies
         </Link>
         <Link href="/about" className="hover:text-primary-color underline">
           About Sumeet Vishwakarma

@@ -1,18 +1,20 @@
 # Sumeet Vishwakarma
 
-> Sumeet Vishwakarma is a Founding Engineer and AI Full-Stack Software Engineer based in Mumbai, Maharashtra, India, building production-ready AI applications, LLM systems, and scalable SaaS platforms.
+> Sumeet Vishwakarma is a Mumbai-based Founding Engineer at Reaasi, building technology for an AI-native D2C brand, including web and mobile products, AI agents, and business automation.
 
 ## About
 
-- [About Sumeet Vishwakarma](https://legendsumeet.in/about): Biography, current role at Phablo AI, work experience, University of Mumbai education, engineering stack, and frequently asked questions.
+- [About Sumeet Vishwakarma](https://legendsumeet.in/about): Biography, current role at Reaasi, work experience, University of Mumbai education, engineering stack, and frequently asked questions.
 - [Contact Sumeet Vishwakarma](https://legendsumeet.in/contact): Verified email, LinkedIn, GitHub, and X contact options.
 
 ## Flagship Projects
 
-- [RawLens — AI Search Readability Scanner](https://legendsumeet.in/projects/rawlens-ai): Compares raw server HTML with the rendered browser DOM to find content hidden from non-JavaScript AI crawlers and generates verified fixes.
-- [RawLens live product](https://rawlens.in/): Runs a dual-pass AI readability scan with SSR, Schema.org, robots.txt, and Shopify remediation bundles.
-- [SearchGPT - Ask Anything](https://legendsumeet.in/projects/searchgpt): An AI-powered web research assistant that searches, analyzes, and summarizes web information into structured results.
-- [SearchGPT on Google Play](https://play.google.com/store/apps/details?id=com.legendsumeet.searchgpt): The published Android application listing.
+- [RawLens GEO platform blueprint](https://legendsumeet.in/work/rawlens-geo-platform): A proposed evidence-first evolution of the live RawLens scanner, separating technical readiness, sampled AI visibility, and business outcomes.
+- [All case studies](https://legendsumeet.in/work): Published engineering case studies with the problem, system workflow, implementation, and available outcomes.
+- [EU MDR technical documentation gap analysis](https://legendsumeet.in/work/eu-mdr-gap-analysis): Clause-level MDR Annex II/III evidence mapping with page-level traceability and explicit scope exclusions.
+- [ISO 14971 risk review](https://legendsumeet.in/work/iso-14971-risk-review): Deterministic hazard-to-harm risk graph validation with a controlled LLM fallback.
+- [510(k) submission readiness](https://legendsumeet.in/work/fda-510k-submission-readiness): Jurisdiction-aware, conditional artifact checks that distinguish missing evidence from non-applicable requirements.
+- [Audit traceability and provenance](https://legendsumeet.in/work/audit-traceability-provenance): SHA-256 event chaining, source-document integrity records, and citation-preserving PII/PHI redaction.
 
 ## Writing
 

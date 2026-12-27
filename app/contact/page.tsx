@@ -15,7 +15,7 @@ import PageHeading from "@/app/components/shared/PageHeading";
 export const metadata = buildMetadata({
   title: "Contact Sumeet Vishwakarma | AI Full-Stack Engineer",
   description:
-    "Contact Sumeet Vishwakarma, a Mumbai-based Founding Engineer and AI Full-Stack Software Engineer, by email, LinkedIn, GitHub, or X for AI and full-stack work.",
+    "Contact Sumeet Vishwakarma, a Mumbai-based Founding Engineer at Reaasi, for AI engineering and full-stack product work by email, LinkedIn, GitHub, or X.",
   path: "/contact",
 });
 
@@ -86,8 +86,8 @@ export default async function Contact() {
         <Link href="/about" className="hover:text-primary-color underline">
           About Sumeet Vishwakarma
         </Link>
-        <Link href="/projects" className="hover:text-primary-color underline">
-          View projects
+        <Link href="/work" className="hover:text-primary-color underline">
+          Explore case studies
         </Link>
         <Link href="/blog" className="hover:text-primary-color underline">
           Read AI engineering articles

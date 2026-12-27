@@ -4,101 +4,118 @@ Canonical website: https://legendsumeet.in
 
 ## Identity
 
-Sumeet Vishwakarma is a Founding Engineer and AI Full-Stack Software Engineer based in Mumbai, Maharashtra, India. He builds production-ready AI applications, intelligent LLM systems, RAG pipelines, AI agents, and scalable SaaS platforms. His current role is at Phablo AI, where he works on AI systems for regulated industries.
+Sumeet Vishwakarma is a Mumbai-based Founding Engineer at Reaasi, where he builds AI-native web and mobile products, AI agents, and workflow automation. His previous role at Phablo AI focused on production AI systems for regulated industries, including LLM agents, RAG pipelines, and full-stack platform work.
 
+- Location: Mumbai, Maharashtra, India
+- Current role: Founding Engineer at Reaasi
+- Previous role: AI Full Stack Software Engineer at Phablo AI
+- Education: Bachelor of Science in Information Technology, University of Mumbai
 - Email: vishwakarmasumeet01@gmail.com
 - LinkedIn: https://linkedin.com/in/sumeetvishwakarma
 - GitHub: https://github.com/legendsumeet
 - X: https://twitter.com/legendsumeet
 - Instagram: https://instagram.com/legendsumeet
-- Education: Bachelor of Science in Information Technology, University of Mumbai
 
-## Experience Timeline
+## Experience
+
+### Reaasi — Founding Engineer
+
+December 7, 2026 to present. Builds the website, mobile app, customer-facing experiences, AI agents, and workflow automation for an AI-native D2C brand. Based in Mumbai.
 
 ### Phablo AI — AI Full Stack Software Engineer
 
-June 2025 to present
-
-Sumeet helps shape the platform's technical architecture and builds production-grade AI solutions for regulated industries. His work spans scalable backend systems, LLM agents, RAG pipelines, and full-stack development using NestJS, Prisma, PostgreSQL, LangGraph, and React. He drives technical decisions and owns features from architecture through production deployment.
-
-Verified organization URL: https://phablo.ai
+June 2025 to November 2026. Built production AI solutions for regulated industries across backend systems, LLM agents, RAG pipelines, and full-stack product development. The documented tools include NestJS, Prisma, PostgreSQL, LangGraph, and React.
 
 ### Rajshree Yoga — App Developer
 
-March 2024 to May 2024
-
-Led end-to-end development of high-performance cross-platform applications using Flutter and WebAssembly. The documented outcomes were a 66% reduction in build size, 40% faster page loads, 60% higher engagement, 40% longer sessions, and an 80% increase in conversions.
-
-Verified organization URL: https://www.rajshreeyoga.com/
+March 2024 to May 2024. Built cross-platform applications using Flutter and WebAssembly. The portfolio records a 66% reduction in build size, 40% faster page loads, 60% higher engagement, 40% longer sessions, and an 80% increase in conversions.
 
 ### BloomStar Technologies — Software Engineer Intern
 
-June 2023 to August 2023
-
-Developed cross-platform mobile applications using Flutter and Dart, backed by Node.js and MongoDB. Worked with cloud infrastructure and focused on reliable delivery, modular architecture, and maintainable code.
+June 2023 to August 2023. Developed cross-platform mobile applications using Flutter and Dart, backed by Node.js and MongoDB, and worked with cloud infrastructure and application architecture.
 
 ## Core Engineering Stack
 
 - Languages: Python, TypeScript, JavaScript, Dart
-- AI and data: Large Language Models, Retrieval-Augmented Generation, AI agents, LangGraph, vector search, data pipelines, AI orchestration
-- Frontend: React, modern UI frameworks, Flutter, WebAssembly
-- Backend: Node.js, NestJS, PostgreSQL, Prisma, microservices
-- Infrastructure: Docker, Kubernetes, Redis, Kafka, Git, CI/CD pipelines
+- AI: LLMs, retrieval-augmented generation, AI agents, LangGraph, vector search, AI orchestration
+- Frontend: React, Flutter, WebAssembly
+- Backend and data: Node.js, NestJS, PostgreSQL, Prisma, Redis, Kafka, microservices
+- Infrastructure: Docker, Kubernetes, Git, CI/CD
 
-## Flagship Projects
+## Flagship Case Studies
 
-### RawLens — AI Search Readability Scanner
+### RawLens GEO Platform: An Evidence-First Product Blueprint
 
-Canonical case study: https://legendsumeet.in/projects/rawlens-ai
-Live product: https://rawlens.in/
-Published: 2026-12-20
+Case study URL: https://legendsumeet.in/work/rawlens-geo-platform
+Live product: https://rawlens.in
 
-Problem: Many AI search crawlers do not execute JavaScript. Client-rendered prices, reviews, specifications, offers, and metadata can therefore be absent from the raw HTML those systems retrieve.
+RawLens is a live AI search readability scanner. Its public site describes comparing initial raw HTML with JavaScript-rendered output, evaluating access across 15 AI crawler profiles, scoring readability out of 100, and linking findings to live DOM evidence. The site offers a free scan without signup and says changes are not published without the site owner's action.
 
-Approach: RawLens runs a dual-pass audit. Pass 1 retrieves the raw HTTP server HTML; Pass 2 captures the rendered headless-browser DOM. It compares the two views, calculates a deterministic 0–100 AI Readability Score, highlights JavaScript-only content, and produces copy-paste fixes.
+The attached master product and engineering plan is dated December 20, 2026 and marked proposed. It proposes a GEO platform with separate technical-readiness, sampled AI-visibility, and business-outcome measurements. Its proposed loop is site discovery → evidence capture → deterministic readiness checks → evidence-grounded recommendations → human approval → deployment and live verification → monitoring.
 
-Architecture and stack: Next.js 16, Hono on Cloudflare Workers, Cloudflare Workflows, Cloudflare Browser Rendering, Workers AI Llama 3.3 with Zod validation, Cloudflare D1, Drizzle ORM, Cloudflare KV, Cloudflare R2, and Turnstile with SSRF and burst rate-limit protection.
+The plan names Next.js/OpenNext, TypeScript, Cloudflare Workers, Hono, D1, R2, and KV as the platform foundation. The visibility lab, deployment lifecycle, outcome integrations, and enterprise workspace items are roadmap directions in the proposed blueprint, not claims that those modules are shipped.
 
-Verified outcome: Produces a side-by-side visibility diff and stack-specific SSR, Schema.org JSON-LD, robots.txt, and Shopify Liquid remediation bundles.
+### Cutting EU MDR Technical Documentation Review from Six Weeks to One Run
 
-### SearchGPT - Ask Anything
+Canonical URL: https://legendsumeet.in/work/eu-mdr-gap-analysis
 
-Canonical case study: https://legendsumeet.in/projects/searchgpt
-Google Play: https://play.google.com/store/apps/details?id=com.legendsumeet.searchgpt
-Published: 2025-05-23
+- Role: AI Platform Engineering at Phablo AI; timeline recorded as January–December 2025.
+- Problem: A Class IIb SaMD team with roughly 180 technical-file documents needed to distinguish admissible evidence from mere references, isolate product variants, and review applicable MDR Annex II/III requirements before submission.
+- Architecture: Normalize the request; route by document count; resolve product identity and scope; build a PageIndex structure; retrieve clauses in batches; assess evidence per clause; classify evidence admissibility; derive obligation status and score; publish the result.
+- Stack: Python 3.12, FastAPI, LangGraph, Google Gemini, Azure OpenAI, Qdrant, PageIndex, Redis, BullMQ, Docling, PyMuPDF, Pydantic v2, structlog, tenacity, and Docker.
+- Documented outcomes: Clause-level findings linked to source pages; reasoned exclusions for out-of-scope documents; `unable_to_assess` with a null score instead of a false compliant verdict; reproducible runs with correlation IDs. The source estimates six weeks of manual review versus one pipeline run plus targeted adjudication.
 
-Problem: Web research often requires opening many sources, comparing their claims, and manually assembling a concise answer.
+### Turning an ISO 14971 Risk File into a Machine-Checkable Risk Graph
 
-Approach: SearchGPT accepts a natural-language question, searches the web, analyzes relevant sources, and presents concise AI-generated summaries and structured reports.
+Canonical URL: https://legendsumeet.in/work/iso-14971-risk-review
 
-Stack: Real-time web search, AI-powered analysis, natural language processing, and intelligent summarization. The public project entry does not name specific application frameworks.
+- Role: AI Platform Engineering at Phablo AI; timeline recorded as January–December 2025.
+- Problem: The risk file did not provide machine-checkable links between hazards, hazardous situations, harms, and controls, leaving orphan hazards, unmitigated harms, and disagreements with the risk matrix difficult to find systematically.
+- Architecture: Intake page-aware risk documents and a frozen matrix; parse Markdown/XLSX rows deterministically; fall back to an LLM only when structured parsing yields no usable graph; validate node/edge structure and evidence; recalculate risk levels; emit conflicts; assess ISO 14971:2019 atomic requirements; reuse checksum-validated checkpoints.
+- Implementation examples: Python excerpts for requirement packs, typed risk nodes and edges, graph validation, matrix conflicts, deterministic extraction, and checkpoint reuse.
+- Outcome data: The published case record does not list a measured result or consolidated technology stack. It describes a validated graph, requirement-level findings, matrix conflict records, and resumable reviews as system outputs.
 
-Verified outcome: Published as an Android application on Google Play for students, researchers, writers, professionals, and other users conducting web research.
+### Both 510(k) Failure Modes: Missing a Conditional Artifact, or Chasing One That Never Applied
+
+Canonical URL: https://legendsumeet.in/work/fda-510k-submission-readiness
+
+- Role: AI Platform Engineering at Phablo AI; timeline recorded as January–December 2025.
+- Problem: A first-time 510(k) submitter needed to distinguish conditional artifacts, such as software or sterility evidence, from artifacts that did not apply to its device.
+- Architecture: Classify the document inventory; select the framework; derive device-context conditions; filter by applicability and jurisdiction; separate authoritative clause-backed requirements from derived candidates; match evidence; return `PRESENT`, `MISSING`, or `NOT_APPLICABLE`; return `REVIEW_REQUIRED` when jurisdiction facts are unresolved.
+- Implementation examples: Python excerpts for the jurisdiction-aware registry and applicability/status workflow.
+- Outcome data: The published case record does not list a measured result or consolidated technology stack. Its documented output distinguishes missing requirements, non-applicable artifacts with reasons, and unresolved jurisdiction facts.
+
+### Answering “How Do You Know?” With a Hash Chain Instead of a Screenshot
+
+Canonical URL: https://legendsumeet.in/work/audit-traceability-provenance
+
+- Role: AI Platform Engineering at Phablo AI; timeline recorded as January–December 2025.
+- Problem: Cross-document relationships maintained in spreadsheets lacked defensible provenance, tamper evidence, and privacy-preserving citations.
+- Architecture: Capture document checksums; redact PII/PHI while restoring regulatory citations; extract references; evaluate relationship rules; append hash-linked audit events; validate the chain; publish provenance.
+- Stack: Python 3.12, LangGraph, Google Gemini, Azure OpenAI, Qdrant, Redis, BullMQ, Pydantic v2, PyMuPDF, python-docx, openpyxl, structlog, and Docker.
+- Documented outcomes: Verifiable SHA-256 event chains; document integrity records; citation-preserving PII/PHI redaction; provenance across executions; relationship findings across 42 rule families.
 
 ## Writing
 
 ### Architectural Blueprints for Enterprise AI in 2026
 
 Canonical URL: https://legendsumeet.in/blog/architectural-blueprints-for-enterprise-ai-in-2026-a-visual-guide-to-rag-fine-tuning-and-agentic-systems
-Published: 2026-03-11
-Topics: Enterprise AI architecture, retrieval-augmented generation, fine-tuning, AI agents, hybrid RAFT architectures
 
-Summary: Enterprise systems combine retrieval for dynamic knowledge, fine-tuning for model behavior, and agents for multi-step action. The guide explains how these layers fit together and when to use each approach.
+Published March 11, 2026. Explains how retrieval-augmented generation, fine-tuning, and agents can be combined in enterprise AI systems.
 
 ### Demystifying Retrieval-Augmented Generation (RAG)
 
 Canonical URL: https://legendsumeet.in/blog/rag
-Published: 2025-06-16
-Topics: Retrieval-Augmented Generation, large language models, grounding, AI accuracy, hallucination reduction
 
-Summary: RAG gives a language model access to relevant external knowledge before it generates an answer. This grounding helps keep responses current, improves factual accuracy, and reduces fabricated output.
+Published June 16, 2025. Explains how retrieval gives a language model access to external knowledge before generation and helps produce more grounded answers.
 
-## Site Map
+## Site Routes
 
 - Home: https://legendsumeet.in/
 - About: https://legendsumeet.in/about
-- Projects: https://legendsumeet.in/projects
+- Case studies: https://legendsumeet.in/work
 - Writing: https://legendsumeet.in/blog
+- Photos: https://legendsumeet.in/photos
 - Contact: https://legendsumeet.in/contact
 - XML sitemap: https://legendsumeet.in/sitemap.xml
 - Robots policy: https://legendsumeet.in/robots.txt

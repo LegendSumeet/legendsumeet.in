@@ -1,6 +1,7 @@
 import job from "./job";
 import profile from "./profile";
-import project from "./project";
+import photo from "./photo";
+import work from "./work";
 import post from "./post";
 import author from "./author";
 import heroe from "./heroe";
@@ -12,7 +13,8 @@ import quiz from "./quiz";
 export const schemaTypes = [
   profile,
   job,
-  project,
+  photo,
+  work,
   post,
   author,
   heroe,

@@ -12,7 +12,7 @@ import YearButton from "../shared/YearButton";
 function ContributionGraphSkeleton() {
   return (
     <div className="flex xl:flex-row flex-col gap-4">
-      <div className="dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 p-8 rounded-lg max-w-fit max-h-fit">
+      <div className="dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 p-5 sm:p-7 rounded-xl shadow-sm max-w-fit max-h-fit">
         <div className="h-[164px] w-[897px] max-w-[75vw] animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800" />
       </div>
       <div className="flex justify-start xl:flex-col flex-row flex-wrap gap-2">
@@ -59,7 +59,7 @@ export default function ContributionGraph() {
 
   return (
     <div className="flex xl:flex-row flex-col gap-4">
-      <div className="dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 p-8 rounded-lg max-w-fit max-h-fit">
+      <div className="dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 p-5 sm:p-7 rounded-xl shadow-sm max-w-fit max-h-fit">
         <GitHubCalendar
           username={username}
           theme={github}

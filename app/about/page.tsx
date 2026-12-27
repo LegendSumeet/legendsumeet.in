@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { profileQuery } from "@/lib/sanity.query";
 import type { ProfileType } from "@/types";
 import { PortableText } from "@portabletext/react";
@@ -8,11 +9,10 @@ import Heroes from "../components/pages/Heroes";
 import Usage from "../components/pages/Usage";
 import { Slide } from "../animation/Slide";
 import { sanityFetch } from "@/lib/sanity.client";
-import RefLink from "../components/shared/RefLink";
 import JsonLd from "../components/shared/JsonLd";
 import FAQ from "../components/shared/FAQ";
 import { aboutFaqs } from "@/lib/faq";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, siteConfig } from "@/lib/seo";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -23,13 +23,13 @@ import {
 export const metadata = buildMetadata({
   title: "About Sumeet Vishwakarma | AI Full-Stack Software Engineer",
   description:
-    "Learn about Sumeet Vishwakarma, a Mumbai-based AI Full-Stack Software Engineer building LLM workflows, backend systems, and scalable web applications.",
+    "Learn about Sumeet Vishwakarma, a Mumbai-based Founding Engineer at Reaasi, building AI-native products, web and mobile apps, AI agents, and RAG workflows.",
   path: "/about",
   type: "profile",
 });
 
 const answerSummary =
-  "Sumeet Vishwakarma is an AI Full-Stack Software Engineer and Founding Engineer at Phablo AI in Mumbai, India. He designs production-grade backend systems, LLM-powered workflows, and intelligent automation pipelines, with experience spanning RAG, AI agents, NestJS, PostgreSQL, React, Flutter, and cloud infrastructure.";
+  "Sumeet Vishwakarma is a Mumbai-based Founding Engineer at Reaasi, building technology for an AI-native D2C brand. His experience includes AI agents, LLM workflows, RAG pipelines, NestJS, PostgreSQL, React, Flutter, and cloud infrastructure.";
 
 export default async function About() {
   const profile: ProfileType = await sanityFetch({
@@ -53,23 +53,21 @@ export default async function About() {
         <section className="relative grid lg:grid-cols-custom grid-cols-1 gap-x-6 justify-items-center">
           <div className="order-2 lg:order-none">
             <Slide>
-              <h1 className="font-incognito font-semibold tracking-tight sm:text-5xl text-3xl lg:leading-tight basis-1/2 mb-8">
-                I&apos;m {profile?.fullName ?? "Sumeet Vishwakarma"}. I live in{" "}
-                {profile?.location ?? "Mumbai, India"}, where I build the future.
+          <h1 className="font-incognito font-semibold tracking-tight sm:text-5xl text-3xl lg:leading-tight basis-1/2 mb-8">
+                I&apos;m {profile?.fullName ?? siteConfig.name}. I live in{" "}
+                {profile?.location ?? siteConfig.location}, where I build products and AI systems.
               </h1>
 
               <p className="mb-6 text-lg dark:text-zinc-300 text-zinc-700 leading-relaxed">
                 {answerSummary}
               </p>
               <div className="dark:text-zinc-400 text-zinc-600 leading-relaxed">
-                {profile?.fullBio ? (
+                {profile?.fullBio?.length ? (
                   <PortableText
                     value={profile?.fullBio}
                     components={CustomPortableText}
                   />
-                ) : (
-                  "Your bio information will show up here"
-                )}
+                ) : null}
               </div>
             </Slide>
           </div>
@@ -84,7 +82,7 @@ export default async function About() {
                     width={400}
                     height={400}
                     quality={80}
-                    alt={profile?.profileImage.alt || "Sumeet Vishwakarma"}
+                    alt={profile?.profileImage.alt || "Portrait of Sumeet Vishwakarma"}
                     placeholder="blur"
                     blurDataURL={profile?.profileImage.lqip}
                     priority
@@ -94,24 +92,25 @@ export default async function About() {
                 )}
 
                 <div className="flex flex-col text-center gap-y-4">
-                  <div className="flex items-center gap-x-3">
-                    <RefLink
-                      href="https://cdn.sanity.io/files/udtg8b8i/production/c1b8698d86f52ead05c35f4b5e883e0fc59df12f.pdf"
-                      className="flex items-center justify-center text-center gap-x-2 basis-[90%] dark:bg-primary-bg bg-zinc-100 border border-transparent dark:hover:border-zinc-700 hover:border-zinc-200 rounded-md py-2 text-lg font-incognito font-semibold"
-                    >
-                      View Résumé <BiLinkExternal className="text-base" />
-                    </RefLink>
-                    <a
-                      href={`${profile?.resumeURL}?dl=${profile?.fullName}-resume.pdf`}
-                      className="flex items-center justify-center text-center dark:text-primary-color text-secondary-color hover:underline basis-[10%] dark:bg-primary-bg bg-zinc-100 border border-transparent dark:hover:border-zinc-700 hover:border-zinc-200 rounded-md py-3 text-lg"
-                      title="Download Resume"
-                    >
-                      <BiSolidDownload
-                        className="text-lg"
-                        aria-label="Download Resume"
-                      />
-                    </a>
-                  </div>
+                  {profile?.resumeURL ? (
+                    <div className="flex items-center gap-x-3">
+                      <a
+                        href={profile.resumeURL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex basis-[90%] items-center justify-center gap-x-2 rounded-md border border-transparent bg-zinc-100 py-2 text-center font-incognito text-lg font-semibold hover:border-zinc-200 dark:bg-primary-bg dark:hover:border-zinc-700"
+                      >
+                        View Résumé <BiLinkExternal aria-hidden="true" className="text-base" />
+                      </a>
+                      <a
+                        href={`${profile.resumeURL}${profile.resumeURL.includes("?") ? "&" : "?"}dl=${encodeURIComponent(profile.fullName)}-resume.pdf`}
+                        className="flex basis-[10%] items-center justify-center rounded-md border border-transparent bg-zinc-100 py-3 text-center text-lg text-secondary-color hover:border-zinc-200 hover:underline dark:bg-primary-bg dark:text-primary-color dark:hover:border-zinc-700"
+                        title="Download résumé"
+                      >
+                        <BiSolidDownload className="text-lg" aria-label="Download résumé" />
+                      </a>
+                    </div>
+                  ) : null}
 
                   <a
                     href={`mailto:${profile?.email}`}
@@ -130,6 +129,17 @@ export default async function About() {
         </Slide>
         <Heroes />
         <FAQ />
+        <nav aria-label="Related pages" className="mt-12 flex flex-wrap gap-x-5 gap-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+          <Link href="/work" className="text-sm underline underline-offset-4 hover:text-secondary-color">
+            Explore case studies
+          </Link>
+          <Link href="/blog" className="text-sm underline underline-offset-4 hover:text-secondary-color">
+            Read AI engineering articles
+          </Link>
+          <Link href="/contact" className="text-sm underline underline-offset-4 hover:text-secondary-color">
+            Contact Sumeet
+          </Link>
+        </nav>
       </div>
     </main>
   );

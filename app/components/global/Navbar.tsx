@@ -12,8 +12,8 @@ export default function Navbar() {
       href: "/about",
     },
     {
-      title: "Projects",
-      href: "/projects",
+      title: "Case Studies",
+      href: "/work",
     },
     {
       title: "Blog",

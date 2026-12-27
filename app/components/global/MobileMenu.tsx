@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { RxHamburgerMenu } from "react-icons/rx";
 import {
-  HiBeaker,
+  HiBriefcase,
   HiBookmarkAlt,
   HiCamera,
   HiMail,
@@ -22,9 +22,9 @@ export default function MobileMenu() {
       icon: HiUser,
     },
     {
-      title: "Projects",
-      href: "/projects",
-      icon: HiBeaker,
+      title: "Case Studies",
+      href: "/work",
+      icon: HiBriefcase,
     },
     {
       title: "Blog",

@@ -3,14 +3,9 @@ import { sanityFetch } from "@/lib/sanity.client";
 import {
   sitemapPostsQuery,
   sitemapProfileQuery,
-  sitemapProjectsQuery,
+  sitemapCaseStudiesQuery,
 } from "@/lib/sanity.query";
 import { absoluteUrl } from "@/lib/seo";
-
-type SitemapProject = {
-  slug: string;
-  _updatedAt?: string;
-};
 
 type SitemapPost = {
   slug: string;
@@ -19,15 +14,17 @@ type SitemapPost = {
   date?: string;
 };
 
+type SitemapWork = { slug: string; _updatedAt?: string };
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, posts, profile] = await Promise.all([
-    sanityFetch<SitemapProject[]>({
-      query: sitemapProjectsQuery,
-      tags: ["project"],
-    }),
+  const [posts, workItems, profile] = await Promise.all([
     sanityFetch<SitemapPost[]>({
       query: sitemapPostsQuery,
       tags: ["Post"],
+    }),
+    sanityFetch<SitemapWork[]>({
+      query: sitemapCaseStudiesQuery,
+      tags: ["caseStudy"],
     }),
     sanityFetch<{ _updatedAt?: string }>({
       query: sitemapProfileQuery,
@@ -38,9 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const profileUpdated = profile?._updatedAt
     ? new Date(profile._updatedAt)
     : undefined;
-  const projectsUpdated = projects[0]?._updatedAt
-    ? new Date(projects[0]._updatedAt)
-    : profileUpdated;
   const postsUpdated = posts[0]?._updatedAt
     ? new Date(posts[0]._updatedAt)
     : profileUpdated;
@@ -59,8 +53,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: absoluteUrl("/projects"),
-      lastModified: projectsUpdated,
+      url: absoluteUrl("/work"),
+      lastModified: workItems[0]?._updatedAt
+        ? new Date(workItems[0]._updatedAt)
+        : profileUpdated,
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -83,15 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: absoluteUrl(`/projects/${project.slug}`),
-    lastModified: project._updatedAt
-      ? new Date(project._updatedAt)
-      : undefined,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
     lastModified: new Date(post._updatedAt || post.date || post._createdAt),
@@ -99,5 +86,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...postRoutes];
+  const workRoutes: MetadataRoute.Sitemap = workItems.map((item) => ({
+    url: absoluteUrl(`/work/${item.slug}`),
+    lastModified: item._updatedAt ? new Date(item._updatedAt) : undefined,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...postRoutes, ...workRoutes];
 }

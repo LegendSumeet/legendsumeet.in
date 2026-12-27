@@ -12,18 +12,6 @@ type Breadcrumb = {
   path: string;
 };
 
-type ProjectSchemaInput = {
-  name: string;
-  slug: string;
-  description: string;
-  image?: string;
-  datePublished?: string;
-  dateModified?: string;
-  projectUrl?: string;
-  repository?: string;
-  programmingLanguages?: string[];
-};
-
 type ArticleSchemaInput = {
   title: string;
   slug: string;
@@ -32,6 +20,19 @@ type ArticleSchemaInput = {
   datePublished: string;
   dateModified?: string;
   tags?: string[];
+};
+
+type WorkSchemaInput = {
+  title: string;
+  slug: string;
+  category: string;
+  organization?: string;
+  organizationUrl?: string;
+  summary: string;
+  stack?: string[];
+  image?: string;
+  createdAt?: string;
+  modifiedAt?: string;
 };
 
 export function schemaGraph(...nodes: SchemaNode[]) {
@@ -63,7 +64,7 @@ const personNode: SchemaNode = {
   worksFor: {
     "@type": "Organization",
     name: siteConfig.employer.name,
-    url: siteConfig.employer.url,
+    ...(siteConfig.employer.url ? { url: siteConfig.employer.url } : {}),
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -173,43 +174,50 @@ export function collectionPageSchema({
   };
 }
 
-export function projectSchema({
-  name,
+export function workSchema({
+  title,
   slug,
-  description,
+  category,
+  organization,
+  organizationUrl,
+  summary,
+  stack,
   image,
-  datePublished,
-  dateModified,
-  projectUrl,
-  repository,
-  programmingLanguages,
-}: ProjectSchemaInput) {
-  const path = `/projects/${slug}`;
-  const url = absoluteUrl(path);
-  const isPublicRepository = repository?.includes("github.com");
+  createdAt,
+  modifiedAt,
+}: WorkSchemaInput) {
+  const url = absoluteUrl(`/work/${slug}`);
+  const programmingLanguage = stack?.filter((technology) =>
+    /^(Python|Python \d|TypeScript|JavaScript|Dart|Java|Go|Rust|C\+\+)(\b|$)/i.test(technology),
+  );
 
   return {
-    "@type": isPublicRepository ? "SoftwareSourceCode" : "CreativeWork",
-    "@id": `${url}#project`,
-    name,
-    headline: name,
+    "@type": "CreativeWork",
+    "@id": `${url}#work`,
+    name: title,
+    headline: title,
+    description: summary,
     url,
-    description,
-    image: image ?? absoluteUrl("/projects/opengraph-image"),
     author: { "@id": personId },
     creator: { "@id": personId },
-    datePublished,
-    dateModified: dateModified ?? datePublished,
-    inLanguage: "en",
-    isPartOf: { "@id": websiteId },
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    ...(isPublicRepository
+    ...(createdAt ? { dateCreated: createdAt } : {}),
+    ...(modifiedAt ? { dateModified: modifiedAt } : {}),
+    ...(image ? { image } : {}),
+    ...(stack?.length ? { keywords: stack } : {}),
+    ...(programmingLanguage?.length ? { programmingLanguage } : {}),
+    ...(organization
       ? {
-          codeRepository: repository,
-          programmingLanguage: programmingLanguages,
+          provider: {
+            "@type": "Organization",
+            name: organization,
+            ...(organizationUrl ? { url: organizationUrl } : {}),
+          },
         }
       : {}),
-    ...(projectUrl ? { sameAs: projectUrl } : {}),
+    genre: category,
+    isPartOf: { "@id": websiteId },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    inLanguage: "en",
   };
 }
 

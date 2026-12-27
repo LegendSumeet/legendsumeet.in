@@ -9,9 +9,10 @@ export const siteConfig = {
   location: "Mumbai, Maharashtra, India",
   title: "Sumeet Vishwakarma | AI Full-Stack Founding Engineer",
   description:
-    "Sumeet Vishwakarma is a Founding Engineer and AI Full-Stack Software Engineer in Mumbai, building production AI systems, LLM workflows, and SaaS platforms.",
+    "Sumeet Vishwakarma is a Mumbai-based Founding Engineer at Reaasi, building AI-native web and mobile products, AI agents, and workflow automation.",
   image:
     "https://cdn.sanity.io/images/udtg8b8i/production/035b64495edea842009f053ba667a0ef5bc58cd5-1360x1700.png",
+  defaultOgImagePath: "/opengraph-image",
   twitterHandle: "@legendsumeet",
   social: {
     github: "https://github.com/legendsumeet",
@@ -20,8 +21,8 @@ export const siteConfig = {
     instagram: "https://instagram.com/legendsumeet",
   },
   employer: {
-    name: "Phablo AI",
-    url: "https://phablo.ai",
+    name: "Reaasi",
+    url: "",
   },
   education: "University of Mumbai",
 } as const;
@@ -62,9 +63,13 @@ export function truncateText(value: string, maxLength = 160) {
 
 export function pageTitle(title: string) {
   const suffix = ` | ${siteConfig.name}`;
-  return title.length + suffix.length <= 60
-    ? `${title}${suffix}`
-    : truncateText(title, 60);
+  const availableTitleLength = 60 - suffix.length;
+  const baseTitle = title.trim();
+  const shortTitle =
+    baseTitle.length <= availableTitleLength
+      ? baseTitle
+      : truncateText(baseTitle, availableTitleLength);
+  return `${shortTitle}${suffix}`;
 }
 
 export function buildMetadata({
@@ -80,12 +85,17 @@ export function buildMetadata({
   tags,
 }: SeoOptions): Metadata {
   const canonical = canonicalUrl ?? absoluteUrl(path);
+  const metaDescription = truncateText(description, 160);
   const socialTitle = truncateText(title, 70);
-  const socialDescription = truncateText(description, 200);
+  const socialDescription = truncateText(metaDescription, 200);
+  const socialUrl = noindex ? absoluteUrl("/") : canonical;
+  const imageUrl = noindex
+    ? absoluteUrl(siteConfig.defaultOgImagePath)
+    : `${siteConfig.url}${path === "/" ? siteConfig.defaultOgImagePath : `${path.replace(/\/$/, "")}/opengraph-image`}`;
 
   return {
     title: { absolute: title },
-    description,
+    description: metaDescription,
     metadataBase: new URL(siteConfig.url),
     applicationName: siteConfig.name,
     icons: {
@@ -95,14 +105,15 @@ export function buildMetadata({
     creator: siteConfig.name,
     publisher: siteConfig.name,
     keywords,
-    alternates: {
-      canonical,
-    },
+    alternates: noindex ? {} : { canonical },
     robots: noindex
       ? { index: false, follow: false }
       : {
           index: true,
           follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
           googleBot: {
             index: true,
             follow: true,
@@ -114,13 +125,13 @@ export function buildMetadata({
     openGraph: {
       title: socialTitle,
       description: socialDescription,
-      url: canonical,
+      url: socialUrl,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type,
       images: [
         {
-          url: `${siteConfig.url}${path === "/" ? "/opengraph-image" : `${path.replace(/\/$/, "")}/opengraph-image`}`,
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: `${siteConfig.name} — ${socialTitle}`,
@@ -141,9 +152,7 @@ export function buildMetadata({
       description: socialDescription,
       creator: siteConfig.twitterHandle,
       site: siteConfig.twitterHandle,
-      images: [
-        `${siteConfig.url}${path === "/" ? "/opengraph-image" : `${path.replace(/\/$/, "")}/opengraph-image`}`,
-      ],
+      images: [imageUrl],
     },
   };
 }

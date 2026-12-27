@@ -46,30 +46,71 @@ export const jobQuery = groq`*[_type == "job"] | order(_createdAt desc){
   endDate,
 }`;
 
-export const projectsQuery = groq`*[_type == "project"] | order(_createdAt desc){
-  _id, 
-  name,
-  "slug": slug.current,
-  tagline,
-  "logo": logo.asset->url,
+export const photosQuery = groq`*[_type == "photo" && defined(image.asset)] | order(date desc, _createdAt desc){
+  _id,
+  title,
+  "image": image.asset->url,
+  "lqip": image.asset->metadata.lqip,
+  "alt": image.alt,
+  caption,
+  date
 }`;
 
-export const singleProjectQuery = groq`*[_type == "project" && slug.current == $slug][0]{
+const caseStudyFields = groq`
+  _type,
   _id,
   _createdAt,
   _updatedAt,
-  name,
+  title,
   "slug": slug.current,
+  category,
+  organization,
+  role,
+  location,
+  startDate,
+  endDate,
+  summary,
+  challenge,
+  contribution,
+  architectureFlow[]{title, kind, description},
+  codeSnippets[]{title, language, filename, context, code},
+  stack,
+  outcomes,
+  featured,
   projectUrl,
-  repository,
-  coverImage {
-    "image": asset->url,
-    "lqip": asset->metadata.lqip,
-    alt,
-  },
-  tagline,
-  description
+  companyUrl,
+  coverImage { "image": asset->url, "lqip": asset->metadata.lqip, alt }
+`;
+
+export const caseStudiesQuery = groq`*[
+  _type == "caseStudy" && isPublished == true && defined(slug.current)
+] | order(_createdAt desc)[0...30]{
+  ${caseStudyFields}
 }`;
+
+export const featuredCaseStudiesQuery = groq`*[
+  _type == "caseStudy" && isPublished == true && featured == true && defined(slug.current)
+] | order(_createdAt desc)[0...3]{
+  _id,
+  title,
+  "slug": slug.current,
+  category,
+  organization,
+  role,
+  summary,
+  projectUrl,
+  coverImage { "image": asset->url, "lqip": asset->metadata.lqip, alt }
+}`;
+
+export const singleCaseStudyQuery = groq`*[
+  _type == "caseStudy" && isPublished == true && slug.current == $slug
+][0]{
+  ${caseStudyFields}
+}`;
+
+export const sitemapCaseStudiesQuery = groq`*[
+  _type == "caseStudy" && isPublished == true && defined(slug.current)
+] | order(_updatedAt desc){ "slug": slug.current, _updatedAt }`;
 
 export const postsQuery = groq`*[_type == "Post"] | order(_createdAt desc){
   ${postField},
@@ -101,11 +142,6 @@ export const singlePostQuery = groq`*[_type == "Post" && slug.current == $slug &
     twitterUrl
   },
   body,
-}`;
-
-export const sitemapProjectsQuery = groq`*[_type == "project" && defined(slug.current)] | order(_updatedAt desc){
-  "slug": slug.current,
-  _updatedAt
 }`;
 
 export const sitemapPostsQuery = groq`*[_type == "Post" && isPublished == true && defined(slug.current)] | order(_updatedAt desc){

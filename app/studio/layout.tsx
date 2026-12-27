@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Sanity Studio",
+  alternates: {},
   robots: {
     index: false,
     follow: false,
