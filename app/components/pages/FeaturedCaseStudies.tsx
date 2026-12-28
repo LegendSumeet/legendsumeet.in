@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BiArrowToRight, BiLinkExternal } from "react-icons/bi";
 import { Slide } from "@/app/animation/Slide";
@@ -66,23 +65,11 @@ export default async function FeaturedCaseStudies() {
       </div>
 
       <Slide delay={0.12}>
-        <article className="group relative isolate overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 shadow-xl shadow-zinc-950/10">
-          {leadCaseStudy.coverImage?.image ? (
-            <Image
-              src={leadCaseStudy.coverImage.image}
-              alt={leadCaseStudy.coverImage.alt || `${leadCaseStudy.title} cover image`}
-              fill
-              sizes="(min-width: 1280px) 1152px, 100vw"
-              className="z-0 object-cover transition-transform duration-700 group-hover:scale-[1.015]"
-              placeholder={leadCaseStudy.coverImage.lqip ? "blur" : "empty"}
-              blurDataURL={leadCaseStudy.coverImage.lqip || undefined}
-            />
-          ) : null}
-          <div aria-hidden="true" className="absolute inset-0 z-10 bg-gradient-to-r from-zinc-950 via-zinc-950/90 to-zinc-950/35" />
-          <div aria-hidden="true" className="absolute inset-0 z-10 bg-gradient-to-t from-zinc-950/70 via-transparent to-zinc-950/10" />
+        <article className="relative isolate overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 shadow-xl shadow-zinc-950/10">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
 
-          <div className="relative z-20 grid min-h-[36rem] gap-8 p-5 sm:min-h-[32rem] sm:p-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-10 lg:p-10">
-            <div className="flex max-w-2xl flex-col justify-end py-5 sm:py-8">
+          <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-10 lg:p-10">
+            <div className="flex max-w-2xl flex-col justify-center py-3 sm:py-5">
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-950/50 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                   <span className="h-1.5 w-1.5 rounded-full bg-secondary-color" />

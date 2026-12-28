@@ -78,8 +78,7 @@ const caseStudyFields = groq`
   outcomes,
   featured,
   projectUrl,
-  companyUrl,
-  coverImage { "image": asset->url, "lqip": asset->metadata.lqip, alt }
+  companyUrl
 `;
 
 export const caseStudiesQuery = groq`*[
@@ -98,8 +97,7 @@ export const featuredCaseStudiesQuery = groq`*[
   organization,
   role,
   summary,
-  projectUrl,
-  coverImage { "image": asset->url, "lqip": asset->metadata.lqip, alt }
+  projectUrl
 }`;
 
 export const singleCaseStudyQuery = groq`*[

@@ -126,7 +126,7 @@ export type WorkType = CaseStudyType;
 
 export type FeaturedCaseStudyType = Pick<
   CaseStudyType,
-  "_id" | "title" | "slug" | "category" | "organization" | "role" | "summary" | "coverImage" | "projectUrl"
+  "_id" | "title" | "slug" | "category" | "organization" | "role" | "summary" | "projectUrl"
 >;
 
 export type PostType = {

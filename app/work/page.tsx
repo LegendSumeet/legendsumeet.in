@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BiArrowToRight, BiBriefcase } from "react-icons/bi";
 import JsonLd from "@/app/components/shared/JsonLd";
@@ -29,36 +28,6 @@ function formatPeriod(start?: string, end?: string) {
   return `${format(start)} – ${end ? format(end) : "Present"}`;
 }
 
-function CaseCover({ item, sizes }: { item: WorkType; sizes: string }) {
-  return (
-    <div className="relative aspect-[16/9] overflow-hidden bg-zinc-100 dark:bg-zinc-900 lg:aspect-auto lg:min-h-[13rem]">
-      {item.coverImage?.image ? (
-        <Image
-          src={item.coverImage.image}
-          alt={item.coverImage.alt || `${item.title} case study cover`}
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-          placeholder={item.coverImage.lqip ? "blur" : "empty"}
-          blurDataURL={item.coverImage.lqip || undefined}
-        />
-      ) : (
-        <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-br from-zinc-200 via-zinc-100 to-emerald-100 p-5 dark:from-zinc-800 dark:via-zinc-900 dark:to-emerald-950 sm:p-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-secondary-color">
-              {item.category}
-            </p>
-            <p className="mt-2 max-w-md font-incognito text-xl font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
-              {item.title}
-            </p>
-          </div>
-          <BiBriefcase aria-hidden="true" className="text-3xl text-zinc-500/70 dark:text-zinc-400/70" />
-        </div>
-      )}
-    </div>
-  );
-}
-
 function CaseStudyRow({
   item,
   index,
@@ -75,10 +44,8 @@ function CaseStudyRow({
     <Slide delay={0.07 + (index % 3) * 0.035}>
       <Link
         href={`/work/${item.slug}`}
-        className="group grid overflow-hidden rounded-2xl border border-zinc-200 bg-white/70 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-primary-bg/45 dark:hover:border-zinc-600 lg:grid-cols-[15rem_minmax(0,1fr)]"
+        className="group block rounded-2xl border border-zinc-200 bg-white/70 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-primary-bg/45 dark:hover:border-zinc-600"
       >
-        <CaseCover item={item} sizes="(min-width: 1024px) 15rem, 100vw" />
-
         <div className="flex min-w-0 flex-col p-5 sm:p-6 lg:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary-color">

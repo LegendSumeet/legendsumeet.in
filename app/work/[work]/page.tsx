@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -186,7 +185,6 @@ export default async function WorkDetail({ params }: Props) {
             organizationUrl: item.companyUrl,
             summary,
             stack,
-            image: item.coverImage?.image,
             createdAt: item._createdAt,
             modifiedAt: item._updatedAt,
           }),
@@ -257,23 +255,6 @@ export default async function WorkDetail({ params }: Props) {
             ) : null}
           </dl>
         </header>
-
-        {item.coverImage?.image ? (
-          <figure className="mx-auto mt-10 max-w-6xl">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 sm:rounded-3xl">
-              <Image
-                src={item.coverImage.image}
-                alt={item.coverImage.alt || `${item.title} cover image`}
-                fill
-                priority
-                sizes="(min-width: 1280px) 1152px, 100vw"
-                className="object-cover"
-                placeholder={item.coverImage.lqip ? "blur" : "empty"}
-                blurDataURL={item.coverImage.lqip || undefined}
-              />
-            </div>
-          </figure>
-        ) : null}
 
         {architectureFlow.length ? (
           <section
